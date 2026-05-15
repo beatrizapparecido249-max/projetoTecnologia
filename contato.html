@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvancaTech - Fale Conosco</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="brand-logo">Banana</div>
+            <div class="header-titles">
+                <h1>AVANCATECH</h1>
+                <p>TECNOLOGIA</p>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Principal</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="historia.html">Nossa História</a></li>
+                <li><a href="contato.html" class="active-page">Fale Conosco</a></li>
+            </ul>
+        </nav>
+
+        <main class="contact-form-container">
+            <form class="contact-form">
+                
+                <div class="input-group">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="endereco">Endereço</label>
+                    <input type="text" id="endereco" name="endereco">
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group flex-1">
+                        <label for="cep">CEP</label>
+                        <input type="text" id="cep" name="cep">
+                    </div>
+                    <div class="input-group flex-1">
+                        <label for="bairro">Bairro</label>
+                        <input type="text" id="bairro" name="bairro">
+                    </div>
+                    <div class="input-group flex-1">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade" name="cidade">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="comentario">Comentário</label>
+                    <textarea id="comentario" name="comentario" rows="5"></textarea>
+                </div>
+
+                <div class="button-area">
+                    <button type="submit" class="btn-submit">cadastrar</button>
+                </div>
+
+            </form>
+        </main>
+
+        <footer>
+            <div class="footer-copy">© AvancaTech</div>
+            <div class="social-links">
+                <a href="#">FaceBook</a>
+                <a href="#">LinkDin</a>
+                <a href="#">Instagram</a>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

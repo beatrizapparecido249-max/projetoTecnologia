@@ -1,0 +1,388 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #f0f0f0;
+    padding: 10px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    border: 3px solid #1a1a1a;
+    padding: 20px;
+    box-shadow: 10px 10px 0px #1a1a1a;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #1a1a1a;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.brand-logo { font-size: 2rem; font-weight: 900; font-style: italic; }
+.header-titles { text-align: right; }
+.header-titles p { letter-spacing: 3px; font-size: 0.8rem; color: #555; }
+
+/* Navegação Responsiva */
+nav ul {
+    display: flex;
+    flex-wrap: wrap; /* Quebra linha no telemóvel */
+    list-style: none;
+    border: 3px solid #1a1a1a;
+    margin-bottom: 30px;
+}
+
+nav ul li {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    border-right: 3px solid #1a1a1a;
+}
+
+nav ul li:last-child { border-right: none; }
+
+nav ul li a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: #1a1a1a;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+nav ul li a:hover, .active-page {
+    background: #1a1a1a;
+    color: white;
+}
+
+/* Conteúdo */
+.content {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.text-area { flex: 2; }
+.image-area { flex: 1; display: flex; align-items: center; justify-content: center; }
+.image-area svg { width: 120px; color: #1a1a1a; }
+
+/* Slider Ajustado */
+.slider-box {
+    width: 100%;
+    height: 350px;
+    border: 3px solid #1a1a1a;
+    position: relative;
+    overflow: hidden;
+    background: white;
+}
+
+.slider-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Mantém a proporção das imagens de hardware */
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    padding: 20px;
+}
+
+.slider-img.active { opacity: 1; }
+
+.slider-controls {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.btn-control {
+    background: white;
+    border: 2px solid #1a1a1a;
+    padding: 8px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #1a1a1a;
+}
+
+.btn-control:active { box-shadow: 0px 0px 0px #1a1a1a; transform: translate(2px, 2px); }
+
+/* Rodapé */
+footer {
+    border-top: 3px solid #1a1a1a;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.social-links a { margin-left: 15px; text-decoration: none; color: #1a1a1a; font-size: 0.9rem; }
+
+/* Responsividade para Ecrãs Pequenos */
+@media (max-width: 600px) {
+    .content { flex-direction: column; text-align: center; }
+    header { flex-direction: column; gap: 10px; text-align: center; }
+    .header-titles { text-align: center; }
+    .slider-box { height: 250px; }
+}
+
+/* --- ESTILOS DA PÁGINA DE PRODUTOS --- */
+
+.products-grid {
+    display: grid;
+    /* Cria 3 colunas iguais no desktop */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px; /* Espaço entre os produtos */
+    margin-bottom: 40px;
+}
+
+.product-card {
+    border: 3px solid #1a1a1a;
+    padding: 15px;
+    text-align: center;
+    background: white;
+    transition: transform 0.2s;
+    box-shadow: 5px 5px 0px #1a1a1a; /* Sombra estilo sketch */
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* Efeito de levante ao passar o mouse */
+    background: #fdfdfd;
+}
+
+.product-img-box {
+    width: 100%;
+    height: 150px;
+    border: 2px solid #eee;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-img-box img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.product-card h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+/* --- RESPONSIVIDADE --- */
+
+/* Celulares (até 600px) */
+@media (max-width: 600px) {
+    .products-grid {
+        grid-template-columns: 1fr; /* Apenas 1 produto por linha */
+    }
+}
+
+/* Tablets (entre 601px e 900px) */
+@media (min-width: 601px) and (max-width: 900px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 produtos por linha */
+    }
+}
+
+/* --- ESTILOS DO FORMULÁRIO DE CONTATO --- */
+
+.contact-form-container {
+    padding: 20px 0;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-group label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: capitalize;
+}
+
+.input-group input, 
+.input-group textarea {
+    border: 2px solid #1a1a1a;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 4px;
+    background-color: #fff;
+    outline: none;
+}
+
+/* Efeito de foco nos campos */
+.input-group input:focus, 
+.input-group textarea:focus {
+    background-color: #f9f9f9;
+    box-shadow: 4px 4px 0px #1a1a1a;
+}
+
+/* Alinhamento dos campos triplos (CEP, Bairro, Cidade) */
+.input-row {
+    display: flex;
+    gap: 15px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+/* Área do Botão */
+.button-area {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.btn-submit {
+    background: #fff;
+    border: 3px solid #1a1a1a;
+    padding: 10px 40px;
+    font-weight: 900;
+    text-transform: lowercase; /* conforme o desenho */
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: 6px 6px 0px #1a1a1a;
+    transition: all 0.1s;
+}
+
+.btn-submit:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0px #1a1a1a;
+}
+
+/* --- RESPONSIVIDADE DO FORMULÁRIO --- */
+
+@media (max-width: 600px) {
+    /* CEP, Bairro e Cidade ficam um embaixo do outro no celular */
+    .input-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn-submit {
+        width: 100%; /* Botão ocupa a largura toda no celular */
+    }
+}
+
+/* --- ESTILOS DA PÁGINA HISTÓRIA --- */
+
+.history-container {
+    display: flex;
+    gap: 30px;
+    margin: 40px 0;
+    align-items: stretch; /* Garante que as colunas tenham a mesma altura */
+}
+
+.history-text {
+    flex: 1.5; /* Dá mais espaço para o texto */
+}
+
+.history-text h2 {
+    text-transform: lowercase; /* Estilo do seu esboço */
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.sketch-line {
+    height: 2px;
+    background: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.history-text p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Cartão de Agradecimento (Estilo Card) */
+.thanks-card {
+    flex: 1;
+    border: 3px solid #1a1a1a;
+    padding: 30px;
+    text-align: center;
+    background: #fdfdfd;
+    box-shadow: 8px 8px 0px #1a1a1a; /* Sombra sólida do desenho */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.thanks-card h2 {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.student-info {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.module-info {
+    text-transform: lowercase;
+    margin-bottom: 25px;
+}
+
+/* Animação Simples do Ícone React */
+.react-icon {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.atom {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border: 2px solid #1a1a1a;
+    border-radius: 50%;
+}
+
+.electron {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 1px solid #1a1a1a;
+    border-radius: 50%;
+}
+
+.electron:nth-child(1) { transform: rotate(60deg) scaleX(0.4); }
+.electron:nth-child(2) { transform: rotate(-60deg) scaleX(0.4); }
+.electron:nth-child(3) { transform: rotate(0deg) scaleX(0.4); }
+
+/* --- RESPONSIVIDADE --- */
+
+@media (max-width: 768px) {
+    .history-container {
+        flex-direction: column; /* Empilha no telemóvel */
+    }
+    
+    .thanks-card {
+        margin-top: 20px;
+    }
+}
